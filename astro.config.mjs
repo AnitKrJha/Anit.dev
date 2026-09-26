@@ -58,7 +58,7 @@ export default defineConfig({
     mdx(),
     partytown({ config: { forward: ["dataLayer.push"] } }),
   ],
-  adapter: vercel({
-    analytics: true,
-  }),
+  // Web Analytics comes from <Analytics /> in BaseLayout. Don't also set `analytics: true` here,
+  // or the script is injected twice and every page view is counted twice.
+  adapter: vercel(),
 });
