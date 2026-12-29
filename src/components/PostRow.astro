@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { formattedDate, isoDate, readingTime } from "../lib/utils";
 
@@ -13,55 +13,61 @@ type Props = {
 const { post, detailed = false, headingLevel = "h2" } = Astro.props;
 const Heading = headingLevel;
 const { title, description, date, image } = post.data;
+// Small cover for the floating preview on compact rows.
+const preview = !detailed && image ? (await getImage({ src: image, width: 480, format: "webp" })).src : undefined;
 ---
 
 {
   detailed ? (
-    <li class="group relative grid gap-4 border-t border-line py-6 first:border-t-0 first:pt-2 sm:grid-cols-[1fr_9.5rem] sm:gap-7">
+    <li
+      class="bleed-row group relative grid gap-4 py-5 sm:grid-cols-[1fr_9.5rem] sm:gap-7"
+      data-glow
+      data-glow-radius="14"
+    >
       <div class="order-2 sm:order-1">
-        <p class="text-sm text-ink-3">
+        <p class="font-mono text-[0.8125rem] text-ink-3">
           <time datetime={isoDate(date)}>{formattedDate(date)}</time>
           <span aria-hidden="true"> · </span>
           {readingTime(post.body)} min read
         </p>
-        <Heading class="mt-1.5 text-[1.2rem] font-bold leading-snug tracking-[-0.02em]">
+        <Heading class="mt-1.5 text-[1.0625rem] font-medium leading-snug tracking-[-0.01em]">
           <a
             href={`/blog/${post.slug}`}
-            class="transition-colors duration-200 after:absolute after:inset-0 group-hover:text-accent"
+            class="after:absolute after:inset-0 after:rounded-[14px]"
             transition:name={`post-${post.slug}-title`}
           >
             {title.trim()}
           </a>
         </Heading>
-        <p class="mt-2 line-clamp-2 text-[0.975rem] leading-relaxed text-ink-2">{description}</p>
+        <p class="mt-1.5 line-clamp-2 text-[0.95rem] leading-relaxed text-ink-2">{description}</p>
       </div>
       {
         image && (
-          <div class="order-1 aspect-[16/10] overflow-hidden rounded-xl bg-surface ring-1 ring-line sm:order-2">
+          <div class="order-1 aspect-[16/10] overflow-hidden rounded-[8px] bg-surface ring-1 ring-line sm:order-2 sm:self-center">
             <Image
               src={image}
               alt=""
               widths={[304, 608]}
               sizes="(min-width: 640px) 152px, 100vw"
-              class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+              class="size-full object-cover transition-transform duration-[400ms] ease-out-expo group-hover:scale-[1.03] group-hover:duration-[600ms]"
             />
           </div>
         )
       }
     </li>
   ) : (
-    <li class="group relative border-t border-line py-5 first:border-t-0">
+    <li class="bleed-row group relative py-4" data-glow data-glow-radius="14" data-preview={preview}>
       <div class="flex items-baseline justify-between gap-6">
-        <h3 class="text-[1.075rem] font-semibold leading-snug tracking-[-0.015em]">
+        <h3 class="text-[1rem] font-medium leading-snug tracking-[-0.01em]">
           <a
             href={`/blog/${post.slug}`}
-            class="transition-colors duration-200 after:absolute after:inset-0 group-hover:text-accent"
+            class="after:absolute after:inset-0 after:rounded-[14px]"
             transition:name={`post-${post.slug}-title`}
           >
             {title.trim()}
           </a>
         </h3>
-        <time datetime={isoDate(date)} class="shrink-0 text-sm text-ink-3">{formattedDate(date)}</time>
+        <time datetime={isoDate(date)} class="shrink-0 font-mono text-[0.8125rem] text-ink-3">{formattedDate(date)}</time>
       </div>
     </li>
   )

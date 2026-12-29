@@ -4,60 +4,87 @@
 
 /* ─── Tokens ───────────────────────────────────────────────────────────── */
 
+/* "Ember": warm paper by day, warm near-black by night. One accent (ember), one cool partner (teal)
+   that only ever appears inside the background light and the living border. */
 :root {
   color-scheme: light;
 
-  --bg: oklch(0.985 0.007 70);
-  --surface: oklch(0.955 0.011 65);
-  --ink: oklch(0.2 0.022 285);
-  --ink-2: oklch(0.4 0.02 285);
-  --ink-3: oklch(0.52 0.018 285);
-  --line: oklch(0.9 0.012 65);
-  --line-strong: oklch(0.8 0.016 65);
-  --accent: oklch(0.55 0.19 32);
-  --accent-soft: oklch(0.55 0.19 32 / 0.12);
-  --code-bg: oklch(0.97 0.009 65);
+  --bg: #f3f0e9;
+  --surface: #e9e6de;
+  --raise: #fffdf9;
+  --ink: #1b1a18;
+  --ink-2: #4a4844;
+  --ink-3: #6b6964;
+  --line: rgba(27, 26, 24, 0.1);
+  --line-strong: rgba(27, 26, 24, 0.2);
+  --accent: #b64317;
+  --accent-soft: rgba(182, 67, 23, 0.12);
+  --code-bg: #fbfaf7;
+  --add: #1f8a5b;
+  --del: #c23a2b;
+  --hover-fill: rgba(27, 26, 24, 0.04);
+  --btn-fill: rgba(255, 253, 249, 0.7);
+  --shadow-card: 0 1px 2px rgba(60, 40, 20, 0.05), 0 12px 32px -18px rgba(90, 50, 20, 0.22);
+  --shadow-card-hover: 0 2px 4px rgba(60, 40, 20, 0.06), 0 28px 50px -24px rgba(120, 55, 15, 0.34);
+  --shadow-photo: 0 18px 36px -20px rgba(70, 40, 15, 0.45);
 
-  --aurora-1: oklch(0.86 0.1 55);
-  --aurora-2: oklch(0.8 0.13 12);
-  --aurora-3: oklch(0.8 0.1 300);
-  --aurora-4: oklch(0.93 0.09 95);
-  --aurora-opacity: 0.85;
-  --grain-opacity: 0.05;
+  /* Kept for the 404 page's chromatic offsets. */
+  --aurora-2: rgba(194, 72, 26, 0.55);
+  --aurora-3: rgba(18, 128, 114, 0.55);
+  --grain-opacity: 0.045;
 
-  --measure: 44rem;
-  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2rem);
-  --space-section: clamp(4.5rem, 3.5rem + 4vw, 7rem);
+  --measure: 40rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 1.5rem);
+  --bleed: 1.25rem;
+  --space-section: clamp(5rem, 4rem + 4vw, 7.5rem);
 
   --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.35rem;
+  --step-0: 1rem;
+  --step-1: 1.0625rem;
   --step-2: clamp(1.6rem, 1.3rem + 1vw, 2rem);
-  --step-hero: clamp(3rem, 2rem + 5vw, 5rem);
+  --step-hero: clamp(2.5rem, 1.6rem + 4.4vw, 3.75rem);
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 18px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  /* a little overshoot, for the playful bits only */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .dark {
   color-scheme: dark;
 
-  --bg: oklch(0.16 0.02 280);
-  --surface: oklch(0.21 0.022 280);
-  --ink: oklch(0.96 0.008 75);
-  --ink-2: oklch(0.8 0.014 280);
-  --ink-3: oklch(0.66 0.018 280);
-  --line: oklch(0.27 0.02 280);
-  --line-strong: oklch(0.36 0.022 280);
-  --accent: oklch(0.8 0.13 50);
-  --accent-soft: oklch(0.8 0.13 50 / 0.14);
-  --code-bg: oklch(0.195 0.022 280);
+  --bg: #0c0c0b;
+  --surface: #181816;
+  --raise: #121211;
+  --ink: #ecebe6;
+  --ink-2: #b4b3ad;
+  --ink-3: #8f8e88;
+  --line: rgba(236, 235, 230, 0.09);
+  --line-strong: rgba(236, 235, 230, 0.2);
+  --accent: #ff7a3d;
+  --accent-soft: rgba(255, 122, 61, 0.15);
+  --code-bg: #121211;
+  --add: #7fd8a6;
+  --del: #ff8a7a;
+  --hover-fill: rgba(236, 235, 230, 0.05);
+  --btn-fill: rgba(236, 235, 230, 0.02);
+  --shadow-card: none;
+  --shadow-card-hover: 0 28px 56px -30px rgba(0, 0, 0, 0.75);
+  --shadow-photo: 0 22px 44px -22px rgba(0, 0, 0, 0.8);
 
-  --aurora-1: oklch(0.42 0.17 275);
-  --aurora-2: oklch(0.45 0.19 345);
-  --aurora-3: oklch(0.56 0.15 42);
-  --aurora-4: oklch(0.42 0.09 215);
-  --aurora-opacity: 0.7;
-  --grain-opacity: 0.07;
+  --aurora-2: rgba(255, 122, 61, 0.6);
+  --aurora-3: rgba(69, 212, 191, 0.55);
+  --grain-opacity: 0.05;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --bleed: 0.75rem;
+  }
 }
 
 /* ─── Base ─────────────────────────────────────────────────────────────── */
@@ -75,6 +102,7 @@
     scrollbar-color: var(--line-strong) transparent;
     scrollbar-width: thin;
     scroll-padding-top: 2rem;
+    transition: background-color 200ms var(--ease-out);
   }
 
   body {
@@ -82,6 +110,7 @@
     line-height: 1.7;
     min-height: 100dvh;
     overflow-x: clip;
+    background: transparent;
   }
 
   h1,
@@ -90,7 +119,8 @@
   h4 {
     color: var(--ink);
     text-wrap: balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
+    font-weight: 500;
   }
 
   p {
@@ -128,24 +158,81 @@
     margin-top: var(--space-section);
   }
 
+  /* Section head: a small title, an optional count or link, and one hairline. */
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .block-head > .more {
+    margin-left: auto;
+  }
   .section-title {
-    font-size: var(--step-2);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .count {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Inline text link: quiet underline that warms up on hover. */
+  /* Inline text link: a faint hairline, an ink line draws in on hover. */
   .link {
     color: var(--ink);
-    text-decoration-line: underline;
-    text-decoration-color: var(--line-strong);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 200ms var(--ease-out), color 200ms var(--ease-out);
+    text-decoration: none;
+    background:
+      linear-gradient(var(--ink), var(--ink)) right bottom / 0 1px no-repeat,
+      linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 100% 1px no-repeat;
+    padding-bottom: 1px;
+    transition: background-size 120ms var(--ease-out);
   }
-  .link:hover {
-    text-decoration-color: var(--accent);
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 1px, 100% 1px;
+    background-position: left bottom, left bottom;
+    transition-duration: 150ms;
+  }
+
+  /* Nav and footer links: bare at rest, darken and draw a line on hover. */
+  .nav-link {
+    position: relative;
+    display: inline-block;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+    padding-block: 0.75rem;
+    transition: color 120ms var(--ease-out);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.5rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 120ms var(--ease-out);
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[aria-current="page"] {
+    color: var(--ink);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-duration: 150ms;
   }
 
   /* Arrow link used for "all posts", "live site" etc. */
@@ -156,82 +243,445 @@
     font-size: var(--step--1);
     font-weight: 500;
     color: var(--ink-3);
-    transition: color 200ms var(--ease-out);
+    transition: color 120ms var(--ease-out);
   }
-  .more svg {
-    transition: transform 300ms var(--ease-out);
+  .more [data-icon] {
+    transition: transform 120ms var(--ease-out);
   }
   .more:hover {
     color: var(--ink);
+    transition-duration: 150ms;
   }
-  .more:hover svg {
-    transform: translate(2px, -2px);
+  .more:hover [data-icon="arrow-up-right"] {
+    transform: translate(3px, -3px);
+    transition-duration: 150ms;
+  }
+  .more:hover [data-icon="arrow-left"] {
+    transform: translateX(-3px);
+    transition-duration: 150ms;
+  }
+
+  /* The one button: a hairline pill. `.btn-solid` is its filled twin for the main action. */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--btn-fill);
+    transition:
+      transform 120ms var(--ease-out),
+      background-color 120ms var(--ease-out),
+      border-color 120ms var(--ease-out),
+      color 120ms var(--ease-out);
+  }
+  .btn [data-icon] {
+    transition: transform 120ms var(--ease-out);
+  }
+  /* a leading icon reads as padding, so its side gets a little less */
+  .btn:has(> [data-icon]:first-child) {
+    padding-left: 0.95rem;
+  }
+  .btn-solid {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--hover-fill);
+      border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+      transition-duration: 150ms;
+    }
+    .btn-solid:hover {
+      background: color-mix(in srgb, var(--ink) 86%, var(--bg));
+      border-color: transparent;
+    }
+    .btn:hover [data-icon="arrow-up-right"] {
+      transform: translate(3px, -3px);
+      transition-duration: 150ms;
+    }
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+  }
+
+  /* A row whose hover frame reaches past the text edge, so text stays on the column line. */
+  .bleed-row {
+    margin-inline: calc(var(--bleed) * -1);
+    padding-inline: var(--bleed);
+    border-radius: var(--r-md);
+    border: 1px solid transparent;
+    transition: border-color 120ms var(--ease-out);
+  }
+
+  /* The one card. */
+  .card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--raise);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 120ms var(--ease-out),
+      border-color 120ms var(--ease-out),
+      box-shadow 200ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-card-hover);
+      transition-duration: 180ms, 180ms, 260ms, 200ms;
+    }
+    /* Without the border shader, rows show a plain frame instead. */
+    .no-glow .bleed-row:hover {
+      border-color: var(--line-strong);
+      transition-duration: 150ms;
+    }
   }
 
   .tag {
-    font-size: 0.8125rem;
+    font-family: theme("fontFamily.mono");
+    font-size: 0.78rem;
+    line-height: 1.5;
     color: var(--ink-3);
   }
+
+  /* ── Project cards: image first, two columns ── */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (max-width: 640px) {
+    .project-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+  /* One inset for everything inside the card: the cover and the text share the same edges,
+     and the cover's corners are concentric with the card's. */
+  .project-card {
+    --inset: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    padding: var(--inset);
+  }
+  .project-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0.875rem 0 0.125rem;
+  }
+  .cover {
+    --px: 0;
+    --py: 0;
+    position: relative;
+    aspect-ratio: 1200 / 630;
+    overflow: hidden;
+    border-radius: calc(var(--r-lg) - var(--inset));
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.001);
+    transition: transform 400ms var(--ease-settle);
+  }
+  .cover-cta {
+    position: absolute;
+    right: 0.625rem;
+    bottom: 0.625rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    transition:
+      opacity 120ms var(--ease-out),
+      transform 120ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover .cover-img {
+      transform: scale(1.06) translate(calc(var(--px) * -1.2%), calc(var(--py) * -1.2%));
+      transition-duration: 600ms;
+    }
+    .project-card:hover .cover-cta {
+      opacity: 1;
+      transform: none;
+      transition-duration: 220ms;
+      transition-timing-function: var(--ease-spring);
+    }
+  }
+
+  /* ── Tags: wrap as whole words, never start a line with a separator ── */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.875rem;
+    row-gap: 0.125rem;
+  }
+  .tag-row > .sep {
+    display: none;
+  }
+
+  /* ── Tags light up one after another when their card or row is hovered ── */
+  .tag-row > .tech {
+    transition: color 160ms var(--ease-out);
+  }
+  .group:hover .tag-row > .tech {
+    color: var(--ink);
+    transition-delay: calc(var(--c, 0) * 45ms);
+  }
+
+  .tool {
+    color: var(--ink);
+  }
+
+  /* ── Experience: the date warms up ── */
+  .group:hover .when {
+    color: var(--accent);
+  }
+  .when {
+    transition: color 150ms var(--ease-out);
+  }
 }
 
-/* ─── Aurora ───────────────────────────────────────────────────────────── */
+/* Icons: optical size correction from Icon.astro. */
+[data-icon] > svg {
+  transform: translate(var(--icon-dx, 0), var(--icon-dy, 0)) scale(var(--icon-s, 1));
+}
 
-.aurora {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: clamp(30rem, 75vh, 46rem);
+/* ─── Playful bits ─────────────────────────────────────────────────────── */
+
+/* Hero name: one letter wave when the pointer arrives (see src/scripts/playful.ts). */
+.mask-line {
+  padding-top: 0.16em;
+  margin-top: -0.16em;
+}
+.ltr {
+  display: inline-block;
+}
+[data-wave].is-waving .ltr {
+  animation: ltr-wave 640ms var(--ease-settle) both;
+  animation-delay: calc(var(--c, 0) * 28ms);
+}
+@keyframes ltr-wave {
+  35% {
+    transform: translateY(-0.14em) rotate(-5deg);
+    color: var(--accent);
+  }
+}
+
+/* Portrait: picked up like a print. */
+.portrait {
+  border-radius: 14px;
+  box-shadow: var(--shadow-photo);
+  transition: transform 500ms var(--ease-spring), box-shadow 300ms var(--ease-out);
+}
+.portrait img {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .portrait:hover {
+    transform: translateY(-4px) rotate(-3deg) scale(1.04);
+  }
+}
+
+/* Photos: they fan out when the strip is hovered, and the one under the pointer comes forward. */
+.photo {
+  position: relative;
   overflow: hidden;
+  border-radius: 14px;
+  box-shadow: var(--shadow-photo), inset 0 0 0 1px var(--line);
+  transition: transform 520ms var(--ease-spring);
+}
+.photo img {
+  transition: transform 600ms var(--ease-settle);
+}
+@media (hover: hover) and (pointer: fine) {
+  .photos:hover .photo {
+    transform: rotate(var(--tilt)) scale(0.97);
+  }
+  .photos:hover .photo:nth-child(1) {
+    transform: translateX(-6%) rotate(var(--tilt)) scale(0.97);
+  }
+  .photos:hover .photo:nth-child(3) {
+    transform: translateX(6%) rotate(var(--tilt)) scale(0.97);
+  }
+  .photos .photo:hover {
+    z-index: 2;
+    transform: translateY(-8px) rotate(0deg) scale(1.06) !important;
+  }
+  .photos .photo:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* Social icons pop, the logo nods, the signature tips its hat. */
+@media (hover: hover) and (pointer: fine) {
+  .btn [data-icon]:not([data-icon="arrow-up-right"]) {
+    transition: transform 320ms var(--ease-spring);
+  }
+  .btn:hover [data-icon]:not([data-icon="arrow-up-right"]) {
+    transform: scale(1.2) rotate(-10deg);
+  }
+  .logo-mark {
+    transition: transform 420ms var(--ease-spring);
+  }
+  .logo-mark:hover {
+    transform: rotate(-10deg) scale(1.08);
+  }
+  .signature {
+    transition: transform 420ms var(--ease-spring);
+  }
+  .signature:hover {
+    transform: rotate(-4deg) scale(1.06);
+  }
+  .theme-toggle [data-icon] {
+    transition: transform 420ms var(--ease-spring);
+  }
+  .theme-toggle:hover [data-icon] {
+    transform: rotate(25deg) scale(1.1);
+  }
+}
+/* The icon spins in after a theme switch. */
+.theme-toggle [data-icon] {
+  animation: icon-in 520ms var(--ease-spring);
+}
+@keyframes icon-in {
+  from {
+    transform: rotate(-120deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Theme switch: the new theme opens as a circle from the toggle (ThemeToggle.astro). */
+.theme-vt::view-transition-old(root),
+.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Floating cover preview beside the pointer on post rows. */
+.peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 45;
+  width: 13rem;
+  aspect-ratio: 16 / 10;
   pointer-events: none;
-  z-index: -1;
-  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 25%, transparent 100%);
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+.peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line);
+  transform: scale(0.85);
+  transition: transform 260ms var(--ease-spring);
+}
+.peek.is-on {
+  opacity: 1;
+  transition-duration: 200ms;
+}
+.peek.is-on img {
+  transform: none;
 }
 
-.aurora::before {
-  content: "";
-  position: absolute;
-  inset: -20% -10% 0 -10%;
-  opacity: var(--aurora-opacity);
-  background:
-    radial-gradient(38% 55% at 16% 22%, var(--aurora-1), transparent 70%),
-    radial-gradient(34% 48% at 52% 6%, var(--aurora-2), transparent 70%),
-    radial-gradient(40% 60% at 88% 20%, var(--aurora-3), transparent 70%),
-    radial-gradient(46% 38% at 38% 44%, var(--aurora-4), transparent 72%);
-  filter: blur(48px) saturate(1.1);
-  transform-origin: 50% 30%;
-  animation: aurora-drift 42s var(--ease-out) infinite alternate;
-  will-change: transform;
-}
 
-/* Film grain keeps the gradient from banding on 8-bit displays. */
-.aurora::after {
-  content: "";
-  position: absolute;
+
+/* ─── Ambient background and living border (see src/scripts/ambient.ts) ── */
+
+.bg-canvas {
+  position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.bg-canvas {
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+.bg-canvas.is-live {
+  opacity: 1;
+}
+/* Lives inside the hovered group (see ambient.ts), so it scrolls with it. */
+.glow-canvas {
+  position: absolute;
+  left: calc(var(--glow-pad) * -1);
+  top: calc(var(--glow-pad) * -1);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Fine film grain over the light; it also hides gradient banding. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@keyframes aurora-drift {
-  0% {
-    transform: translate3d(-3%, 0, 0) rotate(-2deg) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, 2%, 0) rotate(1.5deg) scale(1.06);
-  }
-  100% {
-    transform: translate3d(4%, -1%, 0) rotate(3deg) scale(1.02);
-  }
+/* Still stand-in when WebGL is missing. */
+.no-bg body {
+  background:
+    radial-gradient(60% 45% at 38% 26%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 70% 38%, rgba(69, 212, 191, 0.05), transparent 70%);
+  background-attachment: fixed;
 }
 
-/* ─── Entrance ─────────────────────────────────────────────────────────── */
+/* ─── Entrance (once per page load) ───────────────────────────────────── */
 
+/* Headline lines rise out of word masks; everything else fades up 12px. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mask-line > span {
+  display: inline-block;
+  animation: line-up 700ms var(--ease-settle) both;
+  animation-delay: calc(var(--l, 0) * 80ms);
+}
 .rise {
-  animation: rise 900ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+  animation: rise 520ms var(--ease-settle) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 60ms);
 }
 
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
@@ -280,16 +730,16 @@
   text-wrap: balance;
 }
 .prose h2 {
-  font-size: 1.55rem;
-  font-weight: 720;
+  font-size: 1.45rem;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
   margin-top: 2.4em;
   margin-bottom: 0.7em;
 }
 .prose h3 {
-  font-size: 1.22rem;
-  font-weight: 680;
+  font-size: 1.2rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.3;
   margin-top: 2em;
@@ -297,7 +747,7 @@
 }
 .prose h4 {
   font-size: 1.05rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
   margin-top: 1.8em;
   margin-bottom: 0.4em;
@@ -422,13 +872,50 @@
   margin: 2em auto;
   border-radius: 0.9rem;
   border: 1px solid var(--line);
-  box-shadow: 0 16px 40px -28px oklch(0.2 0.04 285 / 0.5);
+  box-shadow: none;
 }
+/* Figures (src/components/Figure.astro): the one way images get a caption. */
+.figure {
+  margin: 2.5rem 0;
+}
+.figure-media {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.figure-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.figure[data-ratio] .figure-media img {
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+}
+.figure-caption,
 .prose figcaption {
-  margin-top: -1.2em;
-  text-align: center;
+  display: flex;
+  gap: 0.625rem;
+  align-items: baseline;
+  margin-top: 0.875rem;
   font-size: var(--step--1);
+  line-height: 1.5;
   color: var(--ink-3);
+  text-wrap: pretty;
+}
+.figure-caption::before,
+.prose figcaption::before {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  transform: translateY(-0.3em);
 }
 
 /* Tables */
@@ -485,7 +972,7 @@
   margin-block: 1.75em;
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--line);
-  border-radius: 0.9rem;
+  border-radius: var(--r-sm);
   font-size: 0.85rem;
   line-height: 1.7;
   scrollbar-width: thin;
@@ -562,8 +1049,5 @@
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .aurora::before {
-    animation: none;
   }
 }

@@ -5,21 +5,25 @@ import Icon from "../components/Icon.astro";
 import ProjectRow from "../components/ProjectRow.astro";
 import PostRow from "../components/PostRow.astro";
 import { getPosts, getProjects } from "../lib/content";
-import { experience, person, socials, toolbox, SITE_URL } from "../lib/site";
+import { BIRTH_DATE, experience, person, socials, toolbox, SITE_URL } from "../lib/site";
 import { ogImageUrl } from "../lib/og";
 import portrait from "../assets/Others/anit-portrait.jpg";
-import keyboard from "../assets/Others/potrait_keyboard.jpg";
-import campus from "../assets/Others/nsit.jpg";
-import leaf from "../assets/Others/leaves.jpg";
+import car from "../assets/Others/range-rover.jpg";
+import campus from "../assets/Others/nsut-campus.jpg";
+import chess from "../assets/Others/chess-pieces.jpg";
 
 const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
 const latestPosts = posts.slice(0, 4);
 
 const photos = [
-  { src: keyboard, alt: "A laptop keyboard glowing pink and violet in the dark" },
-  { src: campus, alt: "A lamp post in front of the red-brick NSUT Delhi campus at dusk" },
-  { src: leaf, alt: "Close-up of a blue-toned leaf covered in water droplets" },
+  { src: car, alt: "A black Range Rover on a red dirt road between pine trees", position: "50% 55%" },
+  { src: campus, alt: "The red-brick NSUT Delhi campus with its central fountain and lawns", position: "38% 50%", credit: "Photo: Lavishsinhmar307, CC BY-SA 4.0 (Wikimedia Commons)" },
+  { src: chess, alt: "White chess pieces on a board, lit teal from one side and amber from the other", position: "50% 50%" },
 ];
+
+const nameLines = ["Hi, I'm", "Anit Jha."];
+const lineOffsets = nameLines.map((_, i) => nameLines.slice(0, i).join("").length);
+const tilts = ["-2.5deg", "1.5deg", "3deg"];
 
 const portraitUrl = new URL((await getImage({ src: portrait, width: 396, format: "jpg" })).src, SITE_URL).href;
 
@@ -71,62 +75,71 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <!-- Hero -->
-  <section class="pt-14 sm:pt-20" aria-labelledby="intro">
+  <section
+    class="flex min-h-[min(calc(100svh-72px-6rem),44rem)] flex-col justify-center pb-16 pt-10 max-sm:min-h-[calc(100svh-56px-4rem)]"
+    aria-labelledby="intro"
+  >
     <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="rise flex items-center gap-2.5 text-[0.9375rem] font-medium text-ink-2" style="--i:0">
+        <p class="rise flex items-center gap-2.5 font-mono text-[0.8125rem] text-ink-3" style="--i:0">
           <span class="now-dot" aria-hidden="true"></span>
           <span>
             {person.role} at
             <span class="whitespace-nowrap text-ink"
-              ><Icon name="apple" size={14} class="mx-0.5 -translate-y-px align-middle" />{person.company}</span
+              ><Icon name="apple" size={13} class="mx-0.5 -translate-y-px align-middle" />{person.company}</span
             >
           </span>
         </p>
         <h1
           id="intro"
-          class="rise mt-4 text-[length:var(--step-hero)] font-[760] leading-[0.95] tracking-[-0.045em]"
-          style="--i:1"
+          class="mt-6 w-fit text-[length:var(--step-hero)] font-medium leading-[1.02] tracking-[-0.04em]"
+          aria-label="Hi, I'm Anit Jha."
+          data-wave
         >
-          Hi, I'm <br />Anit Jha.
+          {
+            nameLines.map((line, l) => (
+              <span class="mask-line" style={`--l:${l}`} aria-hidden="true">
+                <span>
+                  {[...line].map((ch, i) =>
+                    ch === " " ? " " : <span class="ltr" style={`--c:${lineOffsets[l] + i}`}>{ch}</span>
+                  )}
+                </span>
+              </span>
+            ))
+          }
         </h1>
       </div>
-      <div class="rise w-28 shrink-0 sm:w-36" style="--i:2">
+      <div class="rise portrait w-24 shrink-0 sm:w-32" style="--i:2">
         <Image
           src={portrait}
           alt="Anit Jha smiling, leaning on a steel railing under a tree at night"
-          widths={[144, 288, 396]}
-          sizes="(min-width: 640px) 144px, 112px"
+          widths={[128, 256, 396]}
+          sizes="(min-width: 640px) 128px, 96px"
           loading="eager"
-          class="aspect-[3/4] w-full rotate-[2.5deg] rounded-2xl object-cover shadow-[0_18px_40px_-18px_oklch(0.2_0.05_300/0.45)] ring-1 ring-line"
+          class="aspect-[3/4] w-full rounded-[14px] object-cover"
         />
       </div>
     </div>
 
-    <div class="mt-9 max-w-[38rem] space-y-4 text-[1.1rem] leading-[1.7]">
-      <p class="rise" style="--i:3">
-        I'm {person.age} and work on DevOps, tools and automation at the Apple Online Store. Day to day that means
-        infrastructure as code with <strong class="font-semibold text-ink">Crossplane</strong> and
-        <strong class="font-semibold text-ink">Kubernetes</strong>, tooling in <strong class="font-semibold text-ink">Go</strong>,
-        and internal web apps in <strong class="font-semibold text-ink">React</strong> and TypeScript.
+    <div class="mt-8 max-w-[36rem] space-y-4 text-[1.0625rem] leading-[1.65] text-ink-2">
+      <p class="rise" style="--i:6">
+        I'm <span data-age={BIRTH_DATE}>{person.age}</span> and work on DevOps, tools and automation at the Apple Online Store. Day to day that means
+        infrastructure as code with <span class="text-ink">Crossplane</span> and
+        <span class="text-ink">Kubernetes</span>, tooling in <span class="text-ink">Go</span>,
+        and internal web apps in <span class="text-ink">React</span> and TypeScript.
       </p>
-      <p class="rise" style="--i:4">
+      <p class="rise" style="--i:7">
         I started there as an intern on the checkout team in early 2025, writing Scala. Outside work I build websites for small businesses and
         friends, play a lot of chess, write about the tools I use, and keep a little
         <a href="https://recipies.anit.dev" target="_blank" rel="noopener" class="link">recipe site</a>.
       </p>
     </div>
 
-    <ul class="rise mt-8 flex flex-wrap gap-2" style="--i:5" aria-label="Find me elsewhere">
+    <ul class="rise mt-9 flex flex-wrap gap-2" style="--i:8" aria-label="Find me elsewhere">
       {
         socials.map((s) => (
           <li>
-            <a
-              href={s.url}
-              target="_blank"
-              rel="me noopener"
-              class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-ink-2 ring-1 ring-line transition duration-200 hover:text-ink hover:ring-line-strong"
-            >
+            <a href={s.url} target="_blank" rel="me noopener" class="btn" data-glow data-glow-radius="999">
               <Icon name={s.icon} size={14} />
               {s.label}
             </a>
@@ -137,42 +150,54 @@ const jsonLd = [
   </section>
 
   <!-- Photos -->
-  <div class="section grid grid-cols-3 gap-3 sm:gap-4" aria-label="Photos">
+  <div class="photos grid grid-cols-3 gap-3 sm:gap-4" aria-label="Photos">
     {
       photos.map((photo, i) => (
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          widths={[240, 480]}
-          sizes="(min-width: 768px) 230px, 33vw"
-          class:list={[
-            "aspect-[3/4] w-full rounded-xl object-cover ring-1 ring-line",
-            i === 1 && "translate-y-5 sm:translate-y-8",
-          ]}
-        />
+        <div class="photo" style={`--tilt:${tilts[i]}`} title={photo.credit}>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[240, 480]}
+            sizes="(min-width: 768px) 210px, 33vw"
+            class="aspect-[3/4] w-full object-cover"
+            style={`object-position:${photo.position}`}
+          />
+        </div>
       ))
     }
   </div>
 
   <!-- Experience -->
   <section class="section" aria-labelledby="experience">
-    <h2 id="experience" class="section-title">Experience</h2>
-    <ol class="mt-6">
+    <div class="block-head">
+      <h2 id="experience" class="section-title">Experience</h2>
+      <span class="count" aria-hidden="true">{String(experience.length).padStart(2, "0")}</span>
+    </div>
+    <ol class="grid gap-1">
       {
         experience.map((role) => (
-          <li class="grid gap-1.5 border-t border-line py-6 first:border-t-0 sm:grid-cols-[8rem_1fr] sm:gap-6">
-            <p class="nums flex items-center gap-2 pt-0.5 text-sm text-ink-3">
+          <li class="bleed-row group grid gap-1.5 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6" data-glow data-glow-radius="14">
+            <p class="when nums flex items-center gap-2 self-start pt-0.5 font-mono text-[0.8125rem] leading-[1.6] text-ink-3">
               {role.current && <span class="now-dot" aria-hidden="true" />}
               {role.when}
             </p>
             <div>
-              <h3 class="text-[1.075rem] font-semibold leading-snug tracking-[-0.015em]">{role.title}</h3>
-              <p class="flex items-center gap-1.5 text-sm text-ink-3">
-                {role.apple && <Icon name="apple" size={13} class="-translate-y-px text-ink-2" />}
-                {role.org}
-              </p>
-              <p class="mt-2.5 text-[0.975rem] leading-relaxed">{role.summary}</p>
-              {role.stack.length > 0 && <p class="tag mt-2.5">{role.stack.join(" · ")}</p>}
+              <h3 class="text-[1.0625rem] font-medium leading-snug tracking-[-0.01em]">
+                {role.title}
+                <span class="font-normal text-ink-3">
+                  <span aria-hidden="true">· </span>
+                  {role.apple && <Icon name="apple" size={13} class="-translate-y-px align-middle" />}
+                  {role.org}
+                </span>
+              </h3>
+              <p class="mt-2 text-[0.975rem] leading-relaxed text-ink-2">{role.summary}</p>
+              {role.stack.length > 0 && (
+                <p class="tag tag-row mt-3">
+                  {role.stack.map((t, i) => (
+                    <><span class="tech" style={`--c:${i}`}>{t}</span>{i < role.stack.length - 1 && <span class="sep" aria-hidden="true"> · </span>}</>
+                  ))}
+                </p>
+              )}
             </div>
           </li>
         ))
@@ -182,24 +207,33 @@ const jsonLd = [
 
   <!-- Projects -->
   <section class="section" aria-labelledby="projects">
-    <div class="flex items-baseline justify-between">
+    <div class="block-head">
       <h2 id="projects" class="section-title">Selected projects</h2>
+      <span class="count" aria-hidden="true">{String(projects.length).padStart(2, "0")}</span>
       <a href="/projects" class="more">All projects <Icon name="arrow-up-right" size={14} /></a>
     </div>
-    <div class="mt-6">
+    <div class="project-grid">
       {projects.map((project) => <ProjectRow project={project} />)}
     </div>
   </section>
 
   <!-- Toolbox -->
   <section class="section" aria-labelledby="toolbox">
-    <h2 id="toolbox" class="section-title">Toolbox</h2>
-    <dl class="mt-6">
+    <div class="block-head">
+      <h2 id="toolbox" class="section-title">Toolbox</h2>
+    </div>
+    <dl class="grid gap-1">
       {
         toolbox.map((group) => (
-          <div class="grid gap-1 border-t border-line py-4 first:border-t-0 sm:grid-cols-[8rem_1fr] sm:gap-6">
-            <dt class="text-sm text-ink-3">{group.label}</dt>
-            <dd class="text-[0.975rem] text-ink">{group.items.join(", ")}</dd>
+          <div class="group grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-6">
+            <dt class="font-mono text-[0.8125rem] leading-[1.9] text-ink-3 transition-colors duration-150 group-hover:text-accent">
+              {group.label}
+            </dt>
+            <dd class="tool-row text-[0.975rem] text-ink-2">
+              {group.items.map((item, i) => (
+                <><span class="tech tool" style={`--c:${i}`}>{item}</span>{i < group.items.length - 1 && ", "}</>
+              ))}
+            </dd>
           </div>
         ))
       }
@@ -208,11 +242,11 @@ const jsonLd = [
 
   <!-- Writing -->
   <section class="section" aria-labelledby="writing">
-    <div class="flex items-baseline justify-between">
+    <div class="block-head">
       <h2 id="writing" class="section-title">Writing</h2>
       <a href="/blog" class="more">All posts <Icon name="arrow-up-right" size={14} /></a>
     </div>
-    <ul class="mt-4">
+    <ul class="grid gap-1">
       {latestPosts.map((post) => <PostRow post={post} />)}
     </ul>
   </section>

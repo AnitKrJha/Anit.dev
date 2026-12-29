@@ -17,32 +17,39 @@ const href = `/projects/${project.slug}`;
 const Heading = headingLevel;
 ---
 
-<article class="group relative grid gap-5 border-t border-line py-8 first:border-t-0 first:pt-2 sm:grid-cols-[15.5rem_1fr] sm:gap-8">
-  <div class="aspect-[1200/630] overflow-hidden rounded-xl bg-surface ring-1 ring-line">
+<article class="card project-card group" data-glow data-glow-radius="18">
+  <div class="cover" data-parallax>
     <Image
       src={image ?? ProjectDummyImage}
       alt={imageAlt ?? `${name} cover`}
-      widths={[496, 744, 992]}
-      sizes="(min-width: 640px) 248px, 100vw"
+      widths={[320, 480, 640, 960]}
+      sizes="(min-width: 700px) 300px, 100vw"
       loading={eager ? "eager" : "lazy"}
-      class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+      class="cover-img"
       transition:name={`project-${project.slug}-image`}
     />
+    <span class="cover-cta" aria-hidden="true">Read more <Icon name="arrow-up-right" size={14} /></span>
   </div>
-  <div class="flex flex-col">
-    <div class="flex items-baseline justify-between gap-4">
-      <Heading class="text-[1.3rem] font-bold leading-tight tracking-[-0.025em]">
-        <a href={href} class="transition-colors duration-200 after:absolute after:inset-0 group-hover:text-accent">
-          {name}
-        </a>
+  <div class="project-body">
+    <div class="flex items-baseline justify-between gap-3">
+      <Heading class="text-[1rem] font-medium leading-snug tracking-[-0.01em]">
+        <a href={href} class="after:absolute after:inset-0 after:rounded-[18px]">{name}</a>
       </Heading>
-      {year && <span class="nums shrink-0 text-sm text-ink-3">{year}</span>}
+      {year && <span class="nums shrink-0 font-mono text-[0.75rem] text-ink-3">{year}</span>}
     </div>
-    <p class="mt-2 text-[0.975rem] leading-relaxed text-ink-2">{tagline ?? description}</p>
-    {tags.length > 0 && <p class="tag mt-3">{tags.join(" · ")}</p>}
+    <p class="mt-1.5 text-[0.9rem] leading-relaxed text-ink-2">{tagline ?? description}</p>
+    {
+      tags.length > 0 && (
+        <p class="tag tag-row mt-3">
+          {tags.map((t, i) => (
+            <><span class="tech" style={`--c:${i}`}>{t}</span>{i < tags.length - 1 && <span class="sep" aria-hidden="true"> · </span>}</>
+          ))}
+        </p>
+      )
+    }
     {
       (liveLink || ghLink) && (
-        <div class="relative z-10 mt-4 flex gap-5">
+        <div class="relative z-10 mt-auto flex gap-5 pt-4">
           {liveLink && (
             <a href={liveLink} target="_blank" rel="noopener" class="more">
               Live site

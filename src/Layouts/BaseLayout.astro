@@ -1,7 +1,5 @@
 ---
 import { ViewTransitions } from "astro:transitions";
-import "@fontsource-variable/bricolage-grotesque/opsz.css";
-import fontLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
@@ -51,7 +49,7 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta name="theme-color" content="#fcf9f5" />
+    <meta name="theme-color" content="#f3f0e9" />
     <meta name="color-scheme" content="light dark" />
 
     <!-- Theme: follow the OS until the visitor picks one. Inline in head to avoid a flash. -->
@@ -60,7 +58,7 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         const stored = localStorage.theme;
         const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", dark);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0e0d16" : "#fcf9f5");
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0c0c0b" : "#f3f0e9");
       };
       window.__applyTheme();
       document.addEventListener("astro:after-swap", window.__applyTheme);
@@ -111,7 +109,6 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="icon" href="/logo.ico" sizes="any" />
     <link rel="alternate" type="application/rss+xml" title={`${person.name}'s blog`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
 
     {structured.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 
@@ -130,7 +127,8 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <Analytics />
   </head>
   <body class="relative flex min-h-dvh flex-col">
-    <div class="aurora" aria-hidden="true" transition:persist="aurora"></div>
+    <canvas class="bg-canvas" aria-hidden="true" transition:persist="bg-canvas"></canvas>
+    <div class="grain" aria-hidden="true" transition:persist="grain"></div>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
@@ -141,5 +139,9 @@ const structured = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer />
+    <script>
+      import "../scripts/ambient";
+      import "../scripts/playful";
+    </script>
   </body>
 </html>

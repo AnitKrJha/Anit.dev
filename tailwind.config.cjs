@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Bricolage Grotesque Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["-apple-system", "BlinkMacSystemFont", '"SF Pro Text"', '"Segoe UI"', "Roboto", "system-ui", "sans-serif"],
         mono: ["ui-monospace", '"SF Mono"', "Menlo", "Consolas", "monospace"],
       },
       colors: {
@@ -18,12 +18,13 @@ module.exports = {
         },
         line: "var(--line)",
         accent: "var(--accent)",
+        raise: "var(--raise)",
       },
       maxWidth: {
         measure: "var(--measure)",
       },
       transitionTimingFunction: {
-        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "out-expo": "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

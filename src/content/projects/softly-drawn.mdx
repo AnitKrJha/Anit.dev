@@ -13,6 +13,7 @@ order: 2
 ---
 
 import { Image } from "astro:assets";
+import Figure from "../../components/Figure.astro";
 import beanie from "../../assets/projects/SoftlyDrawn/autumn-beanie.webp";
 import library from "../../assets/projects/SoftlyDrawn/candlelit-library.webp";
 import sentinel from "../../assets/projects/SoftlyDrawn/celestial-sentinel.webp";
@@ -21,13 +22,11 @@ import sentinel from "../../assets/projects/SoftlyDrawn/celestial-sentinel.webp"
 
 I designed and built it.
 
-<div class="not-prose mt-10 grid grid-cols-3 gap-3">
-  <Image src={beanie} alt="Autumn Beanie: a girl in a grey beanie and orange sweater, finger to her lips" widths={[240, 480]} sizes="(min-width: 768px) 230px, 33vw" class="aspect-[3/4] h-full w-full rounded-xl object-cover ring-1 ring-line" />
-  <Image src={library} alt="Candlelit Reading Nook: a dark-haired boy reading in an armchair surrounded by glowing bookshelves" widths={[240, 480]} sizes="(min-width: 768px) 230px, 33vw" class="aspect-[3/4] h-full w-full rounded-xl object-cover ring-1 ring-line" />
-  <Image src={sentinel} alt="Celestial Sentinel: a book cover with a pink-haired magical girl among clouds" widths={[240, 480]} sizes="(min-width: 768px) 230px, 33vw" class="aspect-[3/4] h-full w-full rounded-xl object-cover ring-1 ring-line" />
-</div>
-
-<p class="not-prose mb-10 mt-3 text-center text-sm text-ink-3">Three pieces from the gallery. Artwork © Kio.</p>
+<Figure caption="Three pieces from the gallery. Artwork © Kio." cols={3} ratio="3/4">
+  <Image src={beanie} alt="Autumn Beanie: a girl in a grey beanie and orange sweater, finger to her lips" widths={[240, 480]} sizes="(min-width: 768px) 230px, 33vw" />
+  <Image src={library} alt="Candlelit Reading Nook: a dark-haired boy reading in an armchair surrounded by glowing bookshelves" widths={[240, 480]} sizes="(min-width: 768px) 230px, 33vw" />
+  <Image src={sentinel} alt="Celestial Sentinel: a book cover with a pink-haired magical girl among clouds" widths={[240, 480]} sizes="(min-width: 768px) 230px, 33vw" />
+</Figure>
 
 ## The brief
 

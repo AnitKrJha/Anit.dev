@@ -79,7 +79,7 @@ const jsonLd = [
 
     {
       isDraft && (
-        <p class="mt-6 rounded-xl bg-surface px-4 py-3 text-sm" role="note">
+        <p class="mt-6 rounded-[14px] bg-surface px-4 py-3 text-sm" role="note">
           This is a <strong class="text-ink">draft</strong>. If you're reading it, you're probably a trusted person.
           Please don't share it yet.
         </p>
@@ -87,7 +87,7 @@ const jsonLd = [
     }
 
     <header class="mt-6">
-      <h1 class="text-[length:var(--step-2)] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[2.6rem]">{name}</h1>
+      <h1 class="text-[length:var(--step-2)] font-medium leading-[1.05] tracking-[-0.035em] sm:text-[2.6rem]">{name}</h1>
       <dl class="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
         {
           year && (
@@ -122,7 +122,9 @@ const jsonLd = [
                 href={liveLink}
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition-opacity duration-200 hover:opacity-85"
+                class="btn btn-solid"
+                data-glow
+                data-glow-radius="999"
               >
                 Visit site <Icon name="arrow-up-right" size={14} />
               </a>
@@ -132,7 +134,9 @@ const jsonLd = [
                 href={ghLink}
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-ink ring-1 ring-line transition duration-200 hover:ring-line-strong"
+                class="btn"
+                data-glow
+                data-glow-radius="999"
               >
                 <Icon name="github" size={14} /> Source
               </a>
@@ -142,7 +146,7 @@ const jsonLd = [
       }
     </header>
 
-    <figure class="mt-9 overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
+    <figure class="mt-9 overflow-hidden rounded-[18px] bg-surface ring-1 ring-line">
       <Image
         src={cover}
         alt={imageAlt ?? `${name} cover`}
@@ -162,11 +166,11 @@ const jsonLd = [
     {
       more.length > 0 && (
         <section class="section" aria-labelledby="more-projects">
-          <div class="flex items-baseline justify-between">
+          <div class="block-head">
             <h2 id="more-projects" class="section-title">More projects</h2>
             <a href="/projects" class="more">All projects <Icon name="arrow-up-right" size={14} /></a>
           </div>
-          <div class="mt-6">
+          <div class="project-grid">
             {more.map((p) => <ProjectRow project={p} />)}
           </div>
         </section>

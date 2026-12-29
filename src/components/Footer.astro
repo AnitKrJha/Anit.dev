@@ -2,18 +2,16 @@
 import Icon from "./Icon.astro";
 import { person, socials } from "../lib/site";
 
-const year = new Date().getFullYear();
 ---
 
-<footer class="shell mt-[var(--space-section)] pb-10">
-  <div class="flex flex-col gap-8 border-t border-line pt-8 sm:flex-row sm:items-end sm:justify-between">
-    <div class="flex flex-col gap-3">
-      <Icon name="signature" size={64} class="text-ink" />
-      <p class="text-sm text-ink-3">
-        © {year} {person.name}. Built with Astro, hosted on Vercel.
-      </p>
+<footer class="shell mt-[var(--space-section)] pb-8">
+  <div class="flex flex-col gap-6 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-4">
+      <a href="/" aria-label={`${person.name}, home`} class="inline-flex text-ink">
+        <Icon name="signature" size={56} class="signature" />
+      </a>
     </div>
-    <ul class="flex items-center gap-1" aria-label="Elsewhere">
+    <ul class="-mx-1 flex items-center gap-1" aria-label="Elsewhere">
       {
         socials.map((s) => (
           <li>
@@ -21,9 +19,11 @@ const year = new Date().getFullYear();
               href={s.url}
               target="_blank"
               rel="me noopener"
-              class="grid size-9 place-items-center rounded-full text-ink-3 transition-colors duration-200 hover:bg-surface hover:text-ink"
+              class="grid size-11 place-items-center rounded-full text-ink-3 transition-colors duration-150 hover:text-ink"
               aria-label={`${s.label} (@${s.handle})`}
               title={s.label}
+              data-glow
+              data-glow-radius="999"
             >
               <Icon name={s.icon} size={16} />
             </a>
@@ -33,12 +33,14 @@ const year = new Date().getFullYear();
       <li>
         <a
           href="/rss.xml"
-          class="grid size-9 place-items-center rounded-full text-ink-3 transition-colors duration-200 hover:bg-surface hover:text-ink"
+          class="grid size-11 place-items-center rounded-full text-ink-3 transition-colors duration-150 hover:text-ink"
           aria-label="RSS feed"
           title="RSS feed"
           data-astro-reload
+          data-glow
+          data-glow-radius="999"
         >
-          <Icon name="rss" size={14} />
+          <Icon name="rss" size={16} />
         </a>
       </li>
     </ul>

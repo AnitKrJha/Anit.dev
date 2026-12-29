@@ -21,7 +21,8 @@ The project `.npmrc` points to the public npm registry (`registry.npmjs.org`), w
 | Name, role, bio facts, socials, experience, toolbox | `src/lib/site.ts` |
 | Blog posts | `src/content/blog/*.mdx` |
 | Projects | `src/content/projects/*.mdx` (schema in `src/content/config.ts`) |
-| Design tokens, aurora, prose styles | `src/styles/global.css` |
+| Design tokens, prose styles | `src/styles/global.css` |
+| Background light and the living hover border (WebGL) | `src/scripts/ambient.ts` |
 | SEO: title, description, canonical, Open Graph, JSON-LD | `src/Layouts/BaseLayout.astro` |
 | Icons (inline SVG, no network at build time) | `src/components/Icon.astro` |
 

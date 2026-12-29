@@ -90,7 +90,7 @@ const jsonLd = [
 
     {
       isDraft && (
-        <p class="mt-6 rounded-xl bg-surface px-4 py-3 text-sm" role="note">
+        <p class="mt-6 rounded-[14px] bg-surface px-4 py-3 text-sm" role="note">
           This post is a <strong class="text-ink">draft</strong>. If you're reading it, you're probably a trusted
           person. Please don't share it yet.
         </p>
@@ -99,7 +99,7 @@ const jsonLd = [
 
     <header class="mt-6">
       <h1
-        class="text-[1.9rem] font-bold leading-[1.1] tracking-[-0.035em] sm:text-[2.5rem]"
+        class="text-[1.9rem] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[2.5rem]"
         transition:name={`post-${post.slug}-title`}
       >
         {title}
@@ -121,7 +121,7 @@ const jsonLd = [
 
     {
       image && (
-        <figure class="mt-8 overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
+        <figure class="mt-8 overflow-hidden rounded-[18px] bg-surface ring-1 ring-line">
           <Image
             src={image}
             alt=""
@@ -150,11 +150,11 @@ const jsonLd = [
     {
       related.length > 0 && (
         <section class="section" aria-labelledby="keep-reading">
-          <div class="flex items-baseline justify-between">
+          <div class="block-head">
             <h2 id="keep-reading" class="section-title">Keep reading</h2>
             <a href="/blog" class="more">All posts <Icon name="arrow-up-right" size={14} /></a>
           </div>
-          <ul class="mt-4">
+          <ul class="grid gap-1">
             {related.map((p) => <PostRow post={p} detailed headingLevel="h3" />)}
           </ul>
         </section>
