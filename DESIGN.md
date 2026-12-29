@@ -74,6 +74,10 @@ All tokens are custom properties in `src/styles/global.css`. They switch with th
 ## Components
 
 - `BaseLayout.astro`: head and SEO (canonical, OG/Twitter, JSON-LD), the background canvas and grain, nav, footer.
+- Brand mark: the AX monogram (`src/icons/logo.svg`), always black and white. It keeps its own 46:32 shape; it is
+  never stretched to a square. In the nav it uses the ink colour. App icons place it white on a black tile:
+  `public/favicon.svg` is the source, and `favicon.ico` (16/32/48), `apple-touch-icon.png` (180, square, iOS
+  rounds it), `icon-192/512.png` and `icon-maskable-512.png` (mark kept inside the safe zone) are rendered from it.
 - `Icon.astro`: local inline SVG icons (no network at build time). Each carries `data-icon` for hover rules.
 - `ProjectRow.astro` (card) and `PostRow.astro` (row): the two list grammars.
 - `Figure.astro`: the one way to show images with a caption (MDX and pages). `cols` for a row of images, `ratio`
