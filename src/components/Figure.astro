@@ -1,0 +1,25 @@
+---
+/**
+ * One way to show images with a caption, in MDX and pages alike.
+ *
+ *   <Figure caption="Three pieces from the gallery. Artwork © Kio." cols={3}>
+ *     <Image … /> <Image … /> <Image … />
+ *   </Figure>
+ *
+ * - `cols` lays several images out as an even row.
+ * - `ratio` crops every image to the same shape, e.g. "3/4"; leave it out to keep each image's own shape.
+ */
+type Props = {
+  caption?: string;
+  cols?: 1 | 2 | 3;
+  ratio?: string;
+  class?: string;
+};
+
+const { caption, cols = 1, ratio, class: className } = Astro.props;
+---
+
+<figure class:list={["figure not-prose", className]} style={`--cols:${cols};${ratio ? `--ratio:${ratio}` : ""}`} data-cols={cols} data-ratio={ratio ? "" : undefined}>
+  <div class="figure-media"><slot /></div>
+  {caption && <figcaption class="figure-caption">{caption}</figcaption>}
+</figure>

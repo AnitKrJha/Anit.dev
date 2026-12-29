@@ -36,13 +36,13 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <header class="pt-14 sm:pt-20">
-    <h1 class="rise text-[length:var(--step-2)] font-bold tracking-[-0.035em] sm:text-[2.6rem]" style="--i:0">Projects</h1>
+    <h1 class="rise text-[length:var(--step-2)] font-medium tracking-[-0.035em] sm:text-[2.6rem]" style="--i:0">Projects</h1>
     <p class="rise mt-3 max-w-[34rem] text-[1.075rem]" style="--i:1">
       Things I've designed and built outside my day job, for clients, friends and myself.
     </p>
   </header>
 
-  <div class="mt-10">
+  <div class="mt-10 project-grid">
     {
       projects.length === 0 ? (
         <p>Nothing here yet.</p>

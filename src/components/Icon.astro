@@ -50,6 +50,23 @@ type Props = {
 
 const { name, size = 18, class: className, label } = Astro.props;
 
+/**
+ * Optical correction, measured from each glyph's drawn box: brand marks come from two icon sets whose glyphs fill
+ * their boxes differently (LinkedIn and RSS draw at 69–81% of the box, GitHub and Instagram at 100%), and a solid
+ * square or a heavy diagonal reads larger than a circle. Scale (and nudge) so every icon looks the same size.
+ */
+const optical: Partial<Record<string, { s: number; dx?: number; dy?: number }>> = {
+  linkedin: { s: 1.1 },
+  instagram: { s: 0.9 },
+  x: { s: 0.86 },
+  rss: { s: 1.2, dx: -6, dy: 6 },
+  moon: { s: 1.08 },
+};
+const fix = optical[name];
+const fixStyle = fix
+  ? `--icon-s:${fix.s};--icon-dx:${fix.dx ?? 0}%;--icon-dy:${fix.dy ?? 0}%;`
+  : "";
+
 /** Wordmarks keep their aspect ratio (width only); glyphs are square. */
 const isMark = name === "logo" || name === "signature";
 
@@ -67,7 +84,8 @@ const svg = icons[name]
 
 <span
   class:list={["inline-flex shrink-0 items-center justify-center", className]}
-  style={isMark ? `width:${size}px` : `width:${size}px;height:${size}px`}
+  data-icon={name}
+  style={(isMark ? `width:${size}px` : `width:${size}px;height:${size}px;`) + fixStyle}
   role={label ? "img" : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : "true"}

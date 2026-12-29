@@ -30,7 +30,7 @@ The personal site of **Anit Jha**, a 23-year-old DevOps, Tools & Automation Engi
 ## Design Principles
 
 1. **Simple, then pristine.** One column, few elements, each one finished with care.
-2. **The gradient is the signature.** A soft aurora lives at the top of every page. Everything below it is calm.
+2. **Light is the signature.** A slow field of warm light drifts behind every page, and one living border follows the pointer. Everything else is calm.
 3. **Content over chrome.** Real work, real writing, real photos. No filler sections.
 4. **Findable.** Every page has a unique title, description, canonical URL and structured data.
 

@@ -34,14 +34,14 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <header class="pt-14 sm:pt-20">
-    <h1 class="rise text-[length:var(--step-2)] font-bold tracking-[-0.035em] sm:text-[2.6rem]" style="--i:0">Blog</h1>
+    <h1 class="rise text-[length:var(--step-2)] font-medium tracking-[-0.035em] sm:text-[2.6rem]" style="--i:0">Blog</h1>
     <p class="rise mt-3 max-w-[34rem] text-[1.075rem]" style="--i:1">
       Notes on the tools I use, mostly written so future me stops googling the same thing.
       <a href="/rss.xml" class="link" data-astro-reload>Subscribe via RSS</a>.
     </p>
   </header>
 
-  <ul class="mt-10">
+  <ul class="mt-10 grid gap-1">
     {posts.map((post) => <PostRow post={post} detailed />)}
   </ul>
 </BaseLayout>

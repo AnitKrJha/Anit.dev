@@ -4,9 +4,11 @@ import Icon from "./Icon.astro";
 
 <button
   type="button"
-  class="theme-toggle grid size-9 place-items-center rounded-full text-ink-3 transition-colors duration-200 hover:bg-surface hover:text-ink"
-  aria-label="Toggle dark mode"
-  title="Toggle dark mode"
+  class="theme-toggle grid size-11 place-items-center rounded-full text-ink-3 transition-colors duration-150 hover:text-ink"
+  aria-label="Switch between light and dark mode"
+  title="Light or dark"
+  data-glow
+  data-glow-radius="999"
 >
   <Icon name="moon" size={17} class="icon-moon" />
   <Icon name="sun" size={18} class="icon-sun" />
@@ -26,13 +28,33 @@ import Icon from "./Icon.astro";
 
 <script is:inline>
   // Delegated once per document, so it survives view-transition swaps.
+  // The new theme opens as a circle from the button where the browser supports view transitions.
   if (!window.__themeToggleBound) {
     window.__themeToggleBound = true;
     document.addEventListener("click", (event) => {
-      if (!(event.target instanceof Element) || !event.target.closest(".theme-toggle")) return;
-      const dark = !document.documentElement.classList.contains("dark");
-      localStorage.theme = dark ? "dark" : "light";
-      window.__applyTheme?.();
+      const button = event.target instanceof Element && event.target.closest(".theme-toggle");
+      if (!button) return;
+      const root = document.documentElement;
+      const apply = () => {
+        localStorage.theme = root.classList.contains("dark") ? "light" : "dark";
+        window.__applyTheme?.();
+      };
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || still) return apply();
+
+      const r = button.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("theme-vt");
+      const vt = document.startViewTransition(apply);
+      vt.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      });
+      vt.finished.finally(() => root.classList.remove("theme-vt"));
     });
   }
 </script>

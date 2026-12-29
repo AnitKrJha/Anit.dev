@@ -14,6 +14,7 @@ order: 1
 ---
 
 import { Image } from "astro:assets";
+import Figure from "../../components/Figure.astro";
 import calculators from "../../assets/projects/GrowthSense/calculators.png";
 import services from "../../assets/projects/GrowthSense/services.png";
 
@@ -42,12 +43,14 @@ I kept a strict list of things to avoid: navy and gold, stock handshake photos, 
 
 ## Free tax calculators
 
+<Figure caption="The calculators, set like worksheets that show their working.">
 <Image
   src={calculators}
   alt="GrowthSense calculators card: 'Tax calculators that show their working' with a worksheet stamped ESTIMATE."
   widths={[704, 1056, 1408]}
   sizes="(min-width: 768px) 704px, 100vw"
 />
+</Figure>
 
 The calculators are the most useful part of the site, and they're meant to bring in search traffic on their own. There are five, for FY 2025-26:
 
@@ -63,12 +66,14 @@ The tax logic lives in plain TypeScript modules, separate from the UI, and each 
 
 ## Service pages
 
+<Figure caption="Every service page follows the same shape.">
 <Image
   src={services}
   alt="GrowthSense services card: 'ITR, GST, TDS, challans and the paperwork in between' with an index sheet stamped ON FILE."
   widths={[704, 1056, 1408]}
   sizes="(min-width: 768px) 704px, 100vw"
 />
+</Figure>
 
 Seven services are live: ITR filing, GST registration and returns, TDS, challan payments, PAN and Aadhaar, tax notices and refunds, and business registrations. Every service page follows the same shape, so visitors always know where to look:
 

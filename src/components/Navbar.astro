@@ -3,32 +3,29 @@ import Icon from "./Icon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 const links = [
-  { label: "home", href: "/" },
-  { label: "projects", href: "/projects" },
-  { label: "blog", href: "/blog" },
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Blog", href: "/blog" },
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
-<header class="shell flex items-center gap-2 pb-4 pt-8 sm:pt-10" transition:animate="none">
-  <a href="/" class="mr-3 inline-flex items-center text-ink transition-opacity duration-200 hover:opacity-70" aria-label="Anit Jha, home">
-    <Icon name="logo" size={30} />
+<header class="shell flex h-[72px] items-center gap-6 max-sm:h-14" transition:animate="none">
+  <a
+    href="/"
+    class="logo-mark inline-flex items-center text-ink"
+    aria-label="Anit Jha, home"
+  >
+    <Icon name="logo" size={28} />
   </a>
-  <nav aria-label="Primary">
-    <ul class="flex items-center">
+  <nav aria-label="Primary" class="ml-auto">
+    <ul class="flex items-center gap-6 max-sm:gap-4">
       {
         links.map(({ label, href }) => (
           <li>
-            <a
-              href={href}
-              aria-current={isActive(href) ? "page" : undefined}
-              class:list={[
-                "rounded-full px-3 py-1.5 text-[0.9375rem] transition-colors duration-200",
-                isActive(href) ? "bg-surface font-medium text-ink" : "text-ink-3 hover:text-ink",
-              ]}
-            >
+            <a href={href} class="nav-link" aria-current={isActive(href) ? "page" : undefined}>
               {label}
             </a>
           </li>
@@ -36,7 +33,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
       }
     </ul>
   </nav>
-  <div class="ml-auto" transition:persist="theme-toggle">
+  <div class="-mr-2" transition:persist="theme-toggle">
     <ThemeToggle />
   </div>
 </header>

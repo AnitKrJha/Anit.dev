@@ -12,7 +12,6 @@ export type OgCard = {
     meta?: string;
     /** Cover shown as a thumbnail. Site-relative paths are made absolute. */
     image?: string;
-    variant?: "default" | "profile";
     theme?: "dark" | "light";
 };
 

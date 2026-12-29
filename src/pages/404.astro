@@ -9,17 +9,19 @@ import Icon from "../components/Icon.astro";
   noindex
 >
   <section class="flex min-h-[55vh] flex-col items-start justify-center pt-10">
-    <p class="glitch rise select-none text-[clamp(6rem,4rem+12vw,11rem)] font-[780] leading-[0.85] tracking-[-0.06em] text-ink" style="--i:0" aria-hidden="true">
+    <p class="glitch rise select-none text-[clamp(6rem,4rem+12vw,11rem)] font-semibold leading-[0.85] tracking-[-0.06em] text-ink" style="--i:0" aria-hidden="true">
       404
     </p>
-    <h1 class="rise mt-6 text-[length:var(--step-2)] font-bold tracking-[-0.03em]" style="--i:1">Page not found</h1>
+    <h1 class="rise mt-6 text-[length:var(--step-2)] font-medium tracking-[-0.03em]" style="--i:1">Page not found</h1>
     <p class="rise mt-3 max-w-[30rem]" style="--i:2">
       It might have moved, or it never existed. Either way, here's a way back.
     </p>
     <div class="rise mt-7 flex flex-wrap gap-2" style="--i:3">
       <a
         href="/"
-        class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition-opacity duration-200 hover:opacity-85"
+        class="btn btn-solid"
+                data-glow
+                data-glow-radius="999"
       >
         <Icon name="arrow-left" size={14} /> Home
       </a>
